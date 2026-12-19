@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# songs, ROMs and generated pages stay local
+*.sav
+*.srm
+*.gb
+*.gbc
+*.lsdj.html
+*.live.js
+*.tmp
+*.wav
+*.mp3

@@ -355,6 +355,10 @@ direction and level. Measured from audio, independent of the tempo:
 | ms per step | 2.8 | 5.6 | 8.4 | 11.2 | 16.7 | 22.3 | 30.7 | 41.9 | 55.8 | 75.3 | 100.5 | 133.9 | 178.6 | 240 | 321 |
 | ticks (360 Hz) | 1 | 2 | 3 | 4 | 6 | 8 | 11 | 15 | 20 | 27 | 36 | 48 | 64 | ~86 | ~115 |
 
+The volume moves in whole steps, one after each of these times; the first one comes 1-3 ms early (about one 360 Hz tick: the envelope's
+clock is already running when the note starts). Measured from the sound chip's state (gbapu, swm2lsdj 2026-12-22). Between two equal levels a slide
+takes no time.
+
 So a slide from F to 0 takes 15 steps: 42 ms at speed 1, 0.63 s at speed 8, 4.8 s at speed F.
 LSDj's graph shows this to scale, about 21.4 ms per column (64 columns ≈ 1.37 s), and shrinks
 envelopes that are longer.

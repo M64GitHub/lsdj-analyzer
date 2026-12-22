@@ -193,7 +193,7 @@ only covers how commands are stored, plus these, measured from audio at 125 BPM:
 | `Axx` next to a note | the note plays table xx instead of its instrument's (`A20`: none). The next note with an instrument number has its own table again. Without a note: the table starts there |
 | `Wxx` in a phrase | pulse width from there on: next to a note it replaces the instrument's, until the next note with an instrument number. A `W` in the note's table wins |
 | `Fxx` on WAV | moves the wave frame that plays by xx frames (`FF` = one back), through all 256 and from `FF` on to `00`. In a table it counts on exactly that tick, also in both command columns at once; next to a note it shifts the whole sound (MANUAL and LOOP), until the next note with an instrument number |
-| `Cxy` next to a note | plays the note, +x and +y semitones, one tick each, until the next note with an instrument number |
+| `Cxy` next to a note | plays the note, +x and +y semitones, one tick each, until the next note with an instrument number. `Cx0`: the note, +x; `C0y`: the note twice, then +y; `C00`: no arp. It goes on under `E`, `W`, `V`, `O`, `M`, `P00` in later steps and moves along with a note without an instrument (the arps measured on PU and WAV, the later steps on PU) |
 | `Vxy` in a phrase | the vibrato goes on until the next note with an instrument number, also under a table's arp and through notes without an instrument |
 | `Wxx` in a table | pulse width from that tick on: `00` 12.5%, `01` 25%, `02` 50%, `03` 75%; can change every tick, no retrigger |
 | `Exy` in a table (pulse) | the same as in a phrase, on exactly that tick: `EA0`, `E00`, `E80`, `E00` on four steps play levels 10, 0, 8, 0 |
